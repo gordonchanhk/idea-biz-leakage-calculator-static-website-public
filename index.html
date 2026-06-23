@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Leakage Funnel — PayPal vs Competitor PSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- progress rail -->
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" data-reveal>
+  <div class="hero-inner">
+    <p class="eyebrow" data-reveal>PayPal · Merchant Value Story</p>
+    <h1 class="hero-title">
+      Two PSPs.<br /><span class="grad">One starting line.</span>
+    </h1>
+    <p class="hero-sub" data-reveal>
+      Same eligible volume. Same shoppers. So why does one quietly keep more of the money?
+      Scroll the funnel, gate by gate.
+    </p>
+    <div class="hero-figure" data-reveal>
+      <span class="hero-figure-lab">Eligible TPV in play</span>
+      <span class="hero-figure-num" id="heroETPV" data-count="10000000" data-money>€0</span>
+      <span class="hero-figure-yr">per year</span>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <span>scroll</span>
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v14m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= STORY (sticky funnel + steps) ============= -->
+<section class="story" id="story">
+  <div class="story-grid">
+
+    <!-- steps column -->
+    <div class="steps">
+
+      <div class="step" data-step data-gate="all">
+        <span class="step-tag">The funnel</span>
+        <h2>On paper, they're matched.</h2>
+        <p>Every euro of eligible volume passes through four gates: it has to
+           <strong>convert</strong>, get <strong>approved</strong>, survive
+           <strong>fraud &amp; disputes</strong>, and finally land as
+           <strong>net captured</strong> revenue. Both providers start identical.</p>
+        <p class="step-note">Watch what happens at each gate.</p>
+      </div>
+
+      <div class="step" data-step data-gate="conversion">
+        <span class="step-tag">Gate 1 · Conversion</span>
+        <h2>More shoppers actually finish.</h2>
+        <p>The competitor leans on a standalone, redirect-heavy APM. PayPal converts with
+           <strong>Branded checkout</strong>, smart <strong>presentment</strong>, and
+           <strong>Fastlane</strong> — first-party, one-click guest checkout that remembers
+           the buyer.</p>
+        <ul class="chips">
+          <li>Fastlane guest checkout</li><li>Branded button</li><li>Dynamic presentment</li><li>PLCC</li>
+        </ul>
+      </div>
+
+      <div class="step" data-step data-gate="approval">
+        <span class="step-tag">Gate 2 · Approval</span>
+        <h2>Fewer good buyers get declined.</h2>
+        <p>The competitor <em>relies on the card schemes</em> to make the call. PayPal adds its
+           own <strong>Risk Engine</strong> — decades of two-sided network signal — lifting
+           auth rates and cutting false declines on every transaction.</p>
+        <ul class="chips"><li>PayPal Risk Engine</li><li>Network intelligence</li><li>Fewer false declines</li></ul>
+      </div>
+
+      <div class="step" data-step data-gate="fraud">
+        <span class="step-tag">Gate 3 · Fraud</span>
+        <h2>Fraud loss, contained.</h2>
+        <p>Advanced fraud protection runs across <strong>ACDC</strong> (unbranded card),
+           <strong>Apple&nbsp;Pay</strong> and <strong>Google&nbsp;Pay</strong> — not just the
+           branded wallet. The competitor carries the loss the schemes don't.</p>
+        <ul class="chips"><li>ACDC protection</li><li>Apple Pay</li><li>Google Pay</li></ul>
+      </div>
+
+      <div class="step" data-step data-gate="dispute">
+        <span class="step-tag">Gate 4 · Disputes</span>
+        <h2>Chargebacks stop eating margin.</h2>
+        <p><strong>Seller Protection</strong> plus automated dispute handling
+           (<strong>CBP</strong>, <strong>SPP</strong>) absorb the chargebacks a competitor
+           merchant simply writes off.</p>
+        <ul class="chips"><li>Seller Protection</li><li>CBP dispute automation</li><li>SPP</li></ul>
+      </div>
+
+      <div class="step" data-step data-gate="value">
+        <span class="step-tag">Bonus · Value</span>
+        <h2>And the basket gets bigger.</h2>
+        <p><strong>BNPL</strong> and <strong>PLCC</strong> lift average order value and bring
+           buyers back — incremental volume the competitor never books.</p>
+        <ul class="chips"><li>Pay Later</li><li>+ ASP</li><li>Loyalty</li></ul>
+      </div>
+
+      <div class="step step-climax" data-step data-gate="all" data-show-gap="1">
+        <span class="step-tag">The gap</span>
+        <h2>Same top. Different bottom.</h2>
+        <p>Four small edges compound into one number — the volume that leaks away with the
+           competitor and stays with PayPal.</p>
+        <div class="climax-num"><span id="climaxGap" data-money>€0</span><small>recovered every year *</small></div>
+      </div>
+
+    </div>
+
+    <!-- sticky funnel stage -->
+    <div class="stage">
+      <div class="stage-card">
+        <div class="stage-head">
+          <span class="stage-title">The value funnel</span>
+          <span class="stage-cap" id="stageCaption">Eligible volume → net captured</span>
+        </div>
+        <div id="funnel"></div>
+        <p class="stage-foot">Illustrative model · €10M eTPV defaults</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================= WATERFALL ============================= -->
+<section class="waterfall-sec" id="attribution" data-reveal>
+  <div class="container">
+    <span class="step-tag center">Attribution</span>
+    <h2 class="sec-title">Where the gap comes from.</h2>
+    <p class="sec-sub">Start at the competitor's net. Add each PayPal advantage. The sum is the leakage.</p>
+    <div id="waterfall" class="waterfall"></div>
+  </div>
+</section>
+
+<!-- ============================= CALCULATOR ============================= -->
+<section class="calc-sec" data-reveal id="calculator">
+  <div class="container">
+    <span class="step-tag center">Your numbers</span>
+    <h2 class="sec-title">Run it on the prospect.</h2>
+    <p class="sec-sub">Tap the gear to set the prospect's inputs — the funnel, attribution and headline recompute live.</p>
+
+    <div class="calc-stage" id="calcStage">
+      <button class="calc-gear" id="calcGear" type="button" aria-expanded="false" aria-controls="calcDrawer">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1l-.3-2.5H10.9l-.3 2.5a7.6 7.6 0 0 0-1.7 1l-2.3-1-2 3.4L4.6 11a7.7 7.7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.8 1.7 1l.3 2.5h4.2l.3-2.5c.6-.2 1.2-.6 1.7-1l2.3 1 2-3.4-2-1.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>Adjust inputs</span>
+      </button>
+
+      <div class="calc-content">
+        <div class="calc-headline calc-headline-wide">
+          <div class="calc-headline-main">
+            <span class="calc-headline-lab">Annual revenue recovered with PayPal *</span>
+            <span class="calc-headline-num" id="calcGap" data-money>€0</span>
+          </div>
+          <div class="calc-headline-row">
+            <span>Competitor net <b id="calcCompNet">—</b></span>
+            <span>PayPal net <b id="calcPPNet">—</b></span>
+          </div>
+        </div>
+        <div id="calcFunnel" class="calc-funnel calc-funnel-wide"></div>
+        <div id="calcWaterfall" class="waterfall waterfall-sm"></div>
+      </div>
+
+      <aside class="calc-drawer" id="calcDrawer" aria-hidden="true">
+        <div class="calc-drawer-head">
+          <span>Adjust inputs</span>
+          <button class="calc-drawer-close" id="calcClose" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="calc-controls" id="calcControls"><!-- sliders injected --></div>
+        <button class="reset" id="calcReset" type="button">Reset to defaults</button>
+      </aside>
+
+      <div class="calc-scrim" id="calcScrim" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= MOAT ============================= -->
+<section class="moat-sec" id="moat" data-reveal>
+  <div class="container">
+    <span class="step-tag center">The moat</span>
+    <h2 class="sec-title">It isn't one feature. It's the stack.</h2>
+    <p class="sec-sub">Each plugs a specific leak the competitor leaves open.</p>
+    <div class="moat-grid" id="moatGrid"></div>
+  </div>
+</section>
+
+<!-- ============================= CLOSE ============================= -->
+<section class="close-sec" data-reveal>
+  <div class="container close-inner">
+    <h2 class="close-title">Same shoppers.<br /><span class="grad">More kept.</span></h2>
+    <p class="close-sub">That's the whole pitch — and now you can size it for any merchant in seconds.</p>
+    <a class="cta" href="#calculator">Open the calculator ↑</a>
+    <p class="disclaimer">* All figures are illustrative defaults for demonstration. Replace with the prospect's actuals in the calculator. Not a quote or guarantee of performance.</p>
+  </div>
+</section>
+
+<script src="js/model.js"></script>
+<script src="js/funnel.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/scroll.js"></script>
+</body>
+</html>
