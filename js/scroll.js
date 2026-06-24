@@ -75,11 +75,18 @@
   }
 
   /* ---------- sticky funnel: react to active step ---------- */
-  const funnelEl = document.getElementById('funnel');
+  const funnelEl  = document.getElementById('funnel');
   const captionEl = document.getElementById('stageCaption');
-  const climaxEl = document.getElementById('climaxGap');
-  const baseModel = M.compute();
+  const climaxEl  = document.getElementById('climaxGap');
+
+  // Helper: get current inputs — uses CalcState if available, else DEFAULTS
+  function currentInput() {
+    return global.CalcState || undefined;
+  }
+
   let funnel = null, climaxDone = false;
+  // Track the last active gate/showGap so we can re-render on calc change
+  let lastGate = 'all', lastShowGap = false;
 
   const CAPTIONS = {
     all:        'Eligible volume → net captured',
@@ -88,10 +95,11 @@
     fraud:      'Gate 3 · fraud loss contained',
     dispute:    'Gate 4 · disputes absorbed',
     value:      'Bonus · bigger baskets',
+    pricing:    'Pricing · PSP fee comparison',
   };
 
   // gates unlock cumulatively as you scroll down; both providers start on-par.
-  const GATE_ORDER = ['conversion', 'approval', 'fraud', 'dispute', 'value'];
+  const GATE_ORDER = ['conversion', 'approval', 'fraud', 'dispute', 'value', 'pricing'];
   function unlockedFor(gate, showGap) {
     if (showGap) return GATE_ORDER.slice();
     if (!gate || gate === 'all') return [];
@@ -99,16 +107,40 @@
     return idx < 0 ? [] : GATE_ORDER.slice(0, idx + 1);
   }
 
+  // Re-render story funnel, attribution waterfall, and climax gap with latest inputs
+  function refreshStory(opts) {
+    const gate    = (opts && opts.gate    != null) ? opts.gate    : lastGate;
+    const showGap = (opts && opts.showGap != null) ? opts.showGap : lastShowGap;
+    lastGate    = gate;
+    lastShowGap = showGap;
+
+    const inp = currentInput();
+
+    if (funnel) {
+      funnel.render(M.frame(inp, unlockedFor(gate, showGap)), { activeGate: gate, showGap });
+    }
+
+    // Attribution waterfall — always re-render with latest inputs
+    const wfEl = document.getElementById('waterfall');
+    if (wfEl && Waterfall) {
+      Waterfall.render(wfEl, M.compute(inp));
+    }
+
+    // Climax gap number — update immediately if already revealed
+    if (climaxEl && climaxDone) {
+      climaxEl.textContent = M.money(M.compute(inp).leakage);
+    }
+  }
+
   if (funnelEl) {
     funnel = Funnel.create(funnelEl);
-    funnel.render(M.frame(undefined, []), { activeGate: 'all' });
+    funnel.render(M.frame(currentInput(), []), { activeGate: 'all' });
 
     // capture/debug: ?gate=conversion|approval|...|all forces a funnel state
     const forced = (location.search.match(/[?&]gate=([\w-]+)/) || [])[1];
     if (forced) {
       const showGap = forced === 'all' || forced === 'gap';
-      funnel.render(M.frame(undefined, unlockedFor(showGap ? 'all' : forced, showGap)),
-        { activeGate: showGap ? 'all' : forced, showGap });
+      refreshStory({ gate: showGap ? 'all' : forced, showGap });
     }
 
     const steps = Array.from(document.querySelectorAll('.step[data-step]'));
@@ -125,14 +157,16 @@
         const db = Math.abs(b.getBoundingClientRect().top + b.offsetHeight / 2 - mid);
         return da - db;
       });
-      const active = visible[0];
-      const gate = active.dataset.gate || 'all';
+      const active  = visible[0];
+      const gate    = active.dataset.gate || 'all';
       const showGap = active.dataset.showGap === '1';
-      funnel.render(M.frame(undefined, unlockedFor(gate, showGap)), { activeGate: gate, showGap });
+
+      refreshStory({ gate, showGap });
+
       if (captionEl) captionEl.textContent = CAPTIONS[gate] || CAPTIONS.all;
       if (showGap && climaxEl && !climaxDone) {
         climaxDone = true;
-        animateCount(climaxEl, baseModel.leakage, { money:true, dur:1600 });
+        animateCount(climaxEl, M.compute(currentInput()).leakage, { money:true, dur:1600 });
       }
     }, { threshold: [0.35, 0.6], rootMargin: '-10% 0px -10% 0px' });
     if (!forced) steps.forEach((s) => stepObs.observe(s));
@@ -143,9 +177,20 @@
   if (wfEl && Waterfall) {
     const obs = new IntersectionObserver((ents) => {
       ents.forEach((en) => {
-        if (en.isIntersecting) { Waterfall.render(wfEl, baseModel); obs.unobserve(en.target); }
+        if (en.isIntersecting) { Waterfall.render(wfEl, M.compute(currentInput())); obs.unobserve(en.target); }
       });
     }, { threshold: 0.25 });
     obs.observe(wfEl);
   }
+
+  /* ---------- hook: re-render story whenever calculator inputs change ---------- */
+  global.onCalcChange = function (state /*, model */) {
+    refreshStory();
+    // Also update hero eTPV display to match new TPV
+    if (hero) {
+      hero.dataset.count = state.eTPV;
+      hero.textContent   = M.money(state.eTPV);
+    }
+  };
+
 })(typeof window !== 'undefined' ? window : this);

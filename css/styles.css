@@ -46,6 +46,32 @@ body{
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
+/* ---------- tooltip ---------- */
+.tt-wrap{position:relative;display:inline-flex;align-items:center;gap:5px;cursor:default}
+.tt-wrap .tt-icon{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25);color:inherit;font-size:9px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.7;line-height:1}
+.tt-wrap:hover .tt-icon{opacity:1}
+.tt-box{
+  display:none;position:absolute;z-index:200;
+  bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  background:#001c64;color:#fff;
+  border-radius:12px;padding:14px 16px;
+  min-width:220px;max-width:300px;
+  box-shadow:0 12px 36px -8px rgba(0,28,100,.55);
+  font-size:.78rem;line-height:1.55;font-weight:400;
+  pointer-events:none;
+  white-space:normal;
+}
+.tt-box::after{
+  content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:#001c64;
+}
+.tt-wrap:hover .tt-box,.tt-wrap:focus-within .tt-box{display:block}
+.tt-box b{font-weight:700;color:var(--gold)}
+.tt-box .tt-row{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.tt-box .tt-row.tt-sep{border-top:1px solid rgba(255,255,255,.15);margin-top:6px;padding-top:6px}
+.tt-box .tt-row.tt-neg b{color:#ff8a8a}
+.tt-box .tt-title{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+
 /* ---------- progress rail ---------- */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:transparent}
 .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--pp-600),var(--pp-300),var(--gold));box-shadow:0 0 12px rgba(0,156,222,.6)}
@@ -200,6 +226,8 @@ body{
 .wf-connector{position:absolute;left:0;right:0;border-top:2px dashed var(--comp-300)}
 .wf-delta{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.78rem;font-weight:800;color:var(--pp-600);white-space:nowrap;font-variant-numeric:tabular-nums}
 .wf-base .wf-delta,.wf-total .wf-delta{color:var(--ink)}
+.wf-loss .wf-rect{background:linear-gradient(180deg,#ff8a8a,var(--leak))}
+.wf-loss .wf-delta{color:var(--leak)}
 .wf-meta{text-align:center}
 .wf-label{font-size:.78rem;font-weight:700;line-height:1.2}
 .wf-product{font-size:.66rem;color:var(--ink-2);margin-top:2px;display:block}
@@ -258,6 +286,8 @@ input.comp[type=range]::-moz-range-thumb{background:var(--comp-500)}
 .calc-funnel-wide{width:100%;max-width:1000px;margin:0 auto}
 .waterfall-sm{margin-top:0;min-height:auto;max-width:1000px;margin-left:auto;margin-right:auto}
 .waterfall-sm .wf-col{height:160px}
+.ctrl-section-head{font-size:.72rem;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:var(--pp-600);padding:8px 0 4px;border-bottom:1px solid var(--line);margin-top:4px}
+.calc-fee-row{margin-top:6px;font-size:.88rem;opacity:.85}
 .reset{align-self:flex-start;background:none;border:1px solid var(--line);color:var(--ink-2);font-weight:700;font-size:.82rem;padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s}
 .reset:hover{border-color:var(--pp-600);color:var(--pp-600)}
 
